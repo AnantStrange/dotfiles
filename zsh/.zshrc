@@ -36,19 +36,31 @@ command -v fzf &>/dev/null && eval "$(fzf --zsh)"
 command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
 
 [ -f "/etc/arch-release" ] && ZSH_PLUGIN_DIR="/usr/share/zsh/plugins" || ZSH_PLUGIN_DIR="$HOME/.local/share/zsh"
-source "$ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh"
-source "$ZSH_PLUGIN_DIR/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
-source "$ZSH_PLUGIN_DIR/zsh-z/zsh-z.plugin.zsh"
-# source "$ZSH_PLUGIN_DIR/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
+plugins=(
+    "$ZSH_PLUGIN_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    "$ZSH_PLUGIN_DIR/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
+    # "$ZSH_PLUGIN_DIR/zsh-z/zsh-z.plugin.zsh"
+    # "$ZSH_PLUGIN_DIR/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
+)
+source_if_exists "${plugins[@]}"
 
 # autoload makes compinit available without immediately executing it.
 # -U prevents functions from being redefined.
 # -z ensures it's treated as a shell function.
 autoload -Uz compinit && compinit -C
+# autoload -Uz compinit
 # if [[ ! -f ~/.zcompdump || $(find ~/.zcompdump -mmin +1440 2>/dev/null) ]]; then
 #     compinit -C
 # fi
+eval "$(zoxide init zsh)"
 
 [[ -n $SSH_TTY || "$TERM" == "linux" ]] && PS1='%n@%m:%~%# ' || eval "$(starship init zsh)" 
+
+
+# Lerd
+# export PATH="/home/anant/.local/share/lerd/bin:$PATH"
+
+# Lerd completions
+# fpath=(/home/anant/.local/share/zsh/site-functions $fpath)
 
 # zprof

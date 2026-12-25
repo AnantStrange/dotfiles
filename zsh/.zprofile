@@ -1,25 +1,20 @@
 setopt nullglob
 
-# Dynamically add all subdirectories of ~/.scripts to PATH
-for dir in "$HOME/scripts"/*(/N); do
-    [ -d "$dir" ] && PATH="$PATH:$dir"
-done
-
 paths=(
-    "$HOME/.local/bin"
     "/opt/i2p"
-    "/usr/local/bin"
-    "/opt"
+    "$HOME/.local/bin"
     "$HOME/scripts"
-    "$HOME/anaconda3/bin"
+    "$HOME/scripts/dwmblocks"
     "$HOME/.local/share/go/bin"
     "$HOME/.local/share/cargo/bin"
+    "$HOME/.config/composer/vendor/bin"
 )
 
 for dir in "${paths[@]}"; do
     [ -d "$dir" ] && PATH="$PATH:$dir"
 done
 
+typeset -U PATH
 export PATH
 
 export EDITOR="nvim"
@@ -66,6 +61,11 @@ export NVM_DIR="$XDG_DATA_HOME/nvm"
 source $HOME/.alias
 if [[ -z "$DISPLAY" && ("$XDG_VTNR" -eq 1 || "$XDG_VTNR" -eq 2) ]]; then
     command -v sx >/dev/null 2>&1 && sx "$HOME/.xinitrc" || startx "$HOME/.xinitrc"
+fi
+
+# NEW: TTY3 starts suckmore for testing
+if [[ -z "$DISPLAY" && "$XDG_VTNR" -eq 3 ]]; then
+    command -v sx >/dev/null 2>&1 && sx "$HOME/.xinitrc-suckmore" || startx "$HOME/.xinitrc-suckmore"
 fi
 
 # Source zshrc so login shells behave like interactive shells

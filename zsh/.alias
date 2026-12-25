@@ -16,7 +16,7 @@ alias du="du -h"
 alias yts="ytfzf -f"
 alias pm="pulsemixer"
 alias yt="ytfzf -DNsfq"
-alias gp="grep"
+alias gp="grep -i "
 alias is="ps -aux | grep "
 alias du="du -h"
 alias copy="xclip -r -i -selection clipboard"
@@ -204,9 +204,13 @@ whla() {
     fi
 }
 
-whnv(){
-    path=$(which "$1");
-    nvim "$path" 
+whnv() {
+    local file_path
+    file_path="$(command -v "$1" 2>/dev/null)" || {
+        echo "File not found: $1"
+        return 1
+    }
+    nvim "$file_path"
 }
 
 madd() {
@@ -216,7 +220,16 @@ madd() {
     done
 }
 
+bobnv(){
+        "/home/anant/.local/share/bob/v0.12.2/bin/nvim"
+}
+
 
 alias sshphone="ssh -p 8022 u0_a323@10.0.0.1"
 
+source_if_exists() {
+    for file in "$@"; do
+        [ -f "$file" ] && source "$file" || echo "$file was not sourced";
+    done
+}
 
